@@ -28,10 +28,10 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest # image of the virtual machine to run on 
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4 # checkout the repository so your workflow can access it
     - name: Set up JDK 22
       uses: actions/setup-java@v4
       with:
