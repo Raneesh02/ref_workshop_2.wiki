@@ -17,9 +17,10 @@ Changes in yaml file
 4. Include installing chrome on ubuntu for our execution
 5. Finally add a maven command 
 
-our yaml will look like this 
+our yaml will look like this :
 
-`name: Java CI with Maven
+```
+name: Java CI with Maven
 
 on:
   pull_request:
@@ -44,7 +45,7 @@ jobs:
                       ./scripts/InstallChrome.sh
     - name: test with maven
       run: mvn clean test
-`
+```
 
  
 
@@ -55,12 +56,14 @@ official documentation : https://docs.github.com/en/actions
 
 ## Adding reporting to execution
 
-Search for test reporters while editing workflow
+Search for test reporters while editing workflow : 
+Add this at the end of the document
 
-`      - name: Report test results
+```
+     - name: Report test results
         uses: dorny/test-reporter@v1.9.1
         with:
           name: Maven Surefire
           path: "**/surefire-reports/TEST-*.xml"
           reporter: java-junit
-`
+```
