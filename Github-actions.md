@@ -67,3 +67,6 @@ Add this at the end of the document
           path: "**/surefire-reports/TEST-*.xml"
           reporter: java-junit
 ```
+
+
+###  Note : Disable the workflow so that it does not continuously run for all the pull requests and you may run out of free credits 
