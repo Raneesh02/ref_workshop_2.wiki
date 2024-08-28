@@ -1,13 +1,13 @@
-Steps : 
+# Creating a Github Action for Maven with Java Selenium
 
-# Fork the repository
+## 1.  Fork the repository
 Login to github and fork this repository : https://github.com/Raneesh02/Selenium4_POM_Basic 
 
 ![image](https://github.com/user-attachments/assets/396a9638-5dc3-448a-96c3-bfd26ffca862)
 
 
 
-# Go to Actions and create a new workflow for Java Ci with Maven
+## 2.  Go to Actions and create a new workflow for Java Ci with Maven
 <img width="1727" alt="Screenshot 2024-08-28 at 9 44 48 PM" src="https://github.com/user-attachments/assets/3e0b24d8-5ff6-4481-be96-a43f828676c5">
 
 Changes in yaml file
@@ -52,3 +52,15 @@ jobs:
 What is a yaml ? https://spacelift.io/blog/yaml 
 official documentation : https://docs.github.com/en/actions
 
+
+## Adding reporting to execution
+
+Search for test reporters while editing workflow
+
+`      - name: Report test results
+        uses: dorny/test-reporter@v1.9.1
+        with:
+          name: Maven Surefire
+          path: "**/surefire-reports/TEST-*.xml"
+          reporter: java-junit
+`
