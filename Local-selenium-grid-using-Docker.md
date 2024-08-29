@@ -7,7 +7,7 @@ Install docker https://www.docker.com/products/docker-desktop/
 
 For virtualisation issues : https://support.hp.com/in-en/document/ish_5637142-5637191-16 
 
-
+***
 
 ## Step 1 : Launch a standalone selenium grid 
 
@@ -25,6 +25,8 @@ Mac :
 `docker run -d -p 4444:4444 -p 5900:5900 -p 7900:7900 --shm-size 2g seleniarm/standalone-chromium:latest`
 
 Notice the name seleniarm and chromium , this is specific to mac
+
+<img width="1269" alt="Screenshot 2024-08-29 at 11 18 49 PM" src="https://github.com/user-attachments/assets/ab2ef952-5091-45e5-af2f-967368895245">
 
 
 ***
@@ -48,7 +50,6 @@ Explanation of the command :
 
 ***
 
-
 ## Step 2 : Change Driver initialisation to user remotewebdriver and do execution
 
 ```
@@ -56,6 +57,10 @@ Explanation of the command :
 
 WebDriver webDriver= new RemoteWebDriver(new URL("http://localhost:4444"), capabilities);  //using localhost to connect to selenium grid
 ```
+
+
+
+***
 
 
 
