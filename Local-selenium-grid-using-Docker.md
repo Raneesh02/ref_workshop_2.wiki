@@ -53,9 +53,11 @@ Explanation of the command :
 ## Step 2 : Change Driver initialisation to user remotewebdriver and do execution
 
 ```
-//WebDriver driver = new ChromeDriver();  //This is local execution without selenium grid
+// threadLocalDriver.set(new ChromeDriver(chromeOptions));  //This is local execution without selenium grid
 
-WebDriver webDriver= new RemoteWebDriver(new URL("http://localhost:4444"), capabilities);  //using localhost to connect to selenium grid
+            threadLocalDriver.set(new RemoteWebDriver(new URL("http://localhost:4444"),chromeOptions)); //using localhost to connect to selenium grid
+//there is a need to catch the exception for URL
+
 ```
 
 
