@@ -27,6 +27,8 @@ services:
 
 > Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
 
+Syntax of a docker compose yml : https://docs.docker.com/reference/compose-file/services/ 
+
 ### Run all the services using command line 
 Copy above code and create a new filer docker in the root and cd into it
 
