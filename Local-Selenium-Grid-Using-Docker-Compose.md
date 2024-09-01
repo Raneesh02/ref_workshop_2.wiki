@@ -85,3 +85,17 @@ This command starts the number of specified Chrome nodes and connects them to th
 //there is a need to catch the exception for URL
 
 ```
+
+## Tear Down
+
+Make sure after all the testing you execute this command to tear down the containers
+
+` docker compose -f docker-compose-v3.yml down`
+
+> Note : Double check in docker desktop . No containers should be running , otherwise they will continue to consume system resources
+
+
+
+
+***
+> 
