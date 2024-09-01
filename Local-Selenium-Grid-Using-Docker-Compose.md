@@ -1,6 +1,6 @@
 This document explains the Docker Compose configuration for setting up Selenium with Chrome. The provided Docker Compose file defines services for Selenium Grid with Chrome as the browser for running tests.
 
-Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
+
 
 ## Docker Compose File
 ```
@@ -25,40 +25,63 @@ services:
       - "4444:4444"
 ```
 
+> Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
+
+### Run all the services using command line 
+Copy above code and create a new filer docker in the root and cd into it
+
+`docker compose -f docker-compose-v3.yml up -d`
+
+
 ## Configuration Breakdown
-* version: "3"
-> Specifies the version of the Docker Compose file format. Version 3 is compatible with Docker Compose 1.13.0 and later.
+- version: "3" -> Specifies the version of the Docker Compose file format. Version 3 is compatible with Docker Compose 1.13.0 and later.
 
-services
-Defines the services that make up your application. In this file, there are two services: chrome and selenium-hub.
+- services -> Defines the services that make up your application. In this file, there are two services: chrome and selenium-hub.
 
-chrome
-image: seleniarm/node-chrome:latest: Uses the seleniarm/node-chrome Docker image with the latest tag to run the Chrome browser within the Selenium Grid. This image includes a pre-configured Chrome node for Selenium.
+- chrome image: selenium/node-chrome:latest ->  Uses the selenium/node-chrome Docker image with the latest tag to run the Chrome browser within the Selenium Grid. This image includes a pre-configured Chrome node for Selenium.
 
-shm_size: 2gb: Sets the shared memory size to 2 GB. This is crucial for browser performance, particularly for running tests with Chrome, as it needs more shared memory for proper functioning.
+- shm_size: 2gb: Sets the shared memory size to 2 GB. This is crucial for browser performance, particularly for running tests with Chrome, as it needs more shared memory for proper functioning.
 
-depends_on:
+- depends_on: selenium-hub -> Specifies that the chrome service depends on the selenium-hub service. Docker Compose will start selenium-hub before starting chrome.
 
-selenium-hub: Specifies that the chrome service depends on the selenium-hub service. Docker Compose will start selenium-hub before starting chrome.
-environment:
-
-SE_EVENT_BUS_HOST=selenium-hub: Configures the Chrome node to communicate with the Selenium Hub. The SE_EVENT_BUS_HOST environment variable specifies the host of the Selenium Hub.
-SE_EVENT_BUS_PUBLISH_PORT=4442: Sets the port for publishing events to the Selenium Hub.
-SE_EVENT_BUS_SUBSCRIBE_PORT=4443: Sets the port for subscribing to events from the Selenium Hub.
+- environment:
+  - SE_EVENT_BUS_HOST=selenium-hub: Configures the Chrome node to communicate with the Selenium Hub. The SE_EVENT_BUS_HOST environment variable specifies the host of the Selenium Hub.
+  - SE_EVENT_BUS_PUBLISH_PORT=4442: Sets the port for publishing events to the Selenium Hub.
+  - SE_EVENT_BUS_SUBSCRIBE_PORT=4443: Sets the port for subscribing to events from the Selenium Hub.
 selenium-hub
-image: selenium/hub:4.7.2-20221219: Uses the selenium/hub Docker image with the specified version. This image runs the Selenium Hub, which acts as the central point for distributing tests to different browser nodes.
+  - image: selenium/hub:4.7.2-20221219: Uses the selenium/hub Docker image with the specified version. This image runs the Selenium Hub, which acts as the central point for distributing tests to different browser nodes.
 
-container_name: selenium-hub: Assigns the container a custom name (selenium-hub) for easier identification.
+* container_name: selenium-hub: Assigns the container a custom name (selenium-hub) for easier identification.
 
-ports:
+- ports:
+  - "4442:4442": Maps port 4442 on the host to port 4442 on the container for the event bus publish port.
+  - "4443:4443": Maps port 4443 on the host to port 4443 on the container for the event bus subscribe port.
+  - "4444:4444": Maps port 4444 on the host to port 4444 on the container for the Selenium Grid console and communication with nodes.
 
-"4442:4442": Maps port 4442 on the host to port 4442 on the container for the event bus publish port.
-"4443:4443": Maps port 4443 on the host to port 4443 on the container for the event bus subscribe port.
-"4444:4444": Maps port 4444 on the host to port 4444 on the container for the Selenium Grid console and communication with nodes.
-Scaling the Chrome Service
+
+***
+
+## Scaling the Chrome Service
 To scale the number of Chrome nodes, you can use the docker-compose up command with the --scale option. This allows you to specify the number of instances you want to run. For example, to run 3 instances of the Chrome node, you would use:
 
-bash
-Copy code
-docker-compose up --scale chrome=3
+
+`docker-compose up --scale chrome=3`
+
+Also you could do it while starting the grid for first time 
+
+` docker compose -f docker-compose-v3.yml up --scale chrome=5 -d `
+
 This command starts the number of specified Chrome nodes and connects them to the Selenium Hub, allowing for parallel test execution.
+
+***
+
+
+## Change Driver initialisation to user remotewebdriver and do execution
+
+```
+// threadLocalDriver.set(new ChromeDriver(chromeOptions));  //This is local execution without selenium grid
+
+            threadLocalDriver.set(new RemoteWebDriver(new URL("http://localhost:4444"),chromeOptions)); //using localhost to connect to selenium grid
+//there is a need to catch the exception for URL
+
+```
