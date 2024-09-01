@@ -62,10 +62,10 @@ selenium-hub
 ***
 
 ## Scaling the Chrome Service
-To scale the number of Chrome nodes, you can use the docker-compose up command with the --scale option. This allows you to specify the number of instances you want to run. For example, to run 3 instances of the Chrome node, you would use:
+To scale the number of Chrome nodes, you can use the docker-compose up command with the scale option. This allows you to specify the number of instances you want to run. For example, to run 3 instances of the Chrome node, you would use:
 
 
-`docker-compose up --scale chrome=3`
+` docker-compose -f docker-compose-v3.yml scale chrome=3 `
 
 Also you could do it while starting the grid for first time 
 
