@@ -1,11 +1,13 @@
 This document explains the Docker Compose configuration for setting up Selenium with Chrome. The provided Docker Compose file defines services for Selenium Grid with Chrome as the browser for running tests.
 
+Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
+
 ## Docker Compose File
 ```
 version: "3"
 services:
   chrome:
-    image: seleniarm/node-chrome:latest
+    image: selenium/node-chrome:latest
     shm_size: 2gb
     depends_on:
       - selenium-hub
@@ -24,8 +26,8 @@ services:
 ```
 
 ## Configuration Breakdown
-version: "3"
-Specifies the version of the Docker Compose file format. Version 3 is compatible with Docker Compose 1.13.0 and later.
+* version: "3"
+> Specifies the version of the Docker Compose file format. Version 3 is compatible with Docker Compose 1.13.0 and later.
 
 services
 Defines the services that make up your application. In this file, there are two services: chrome and selenium-hub.
