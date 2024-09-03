@@ -224,9 +224,30 @@ These commands will help you diagnose issues or monitor the status of your Selen
 
 Reference for kubectl commands : https://kubernetes.io/docs/reference/kubectl/quick-reference/ 
 
-> Please note to delete all resources using below command to avoid unnecessary system usage
+### Steps to Start Kubernetes Locally Using Docker Desktop
 
-```
-kubectl delete all --all -n default
-```
-here n = namespace , if you have created another namespace then use that name here
+...
+
+9. **Delete Deployments One by One:**
+
+   - **Delete the Selenium Node Deployment:**
+     - Run the following command to delete the Selenium Node deployment:
+       ```bash
+       kubectl delete deployment selenium-node-chrome
+       ```
+
+   - **Delete the Selenium Hub Deployment:**
+     - Run the following command to delete the Selenium Hub deployment:
+       ```bash
+       kubectl delete deployment selenium-hub-deployment
+       ```
+
+   - **Delete the Selenium Hub Service:**
+     - Run the following command to delete the Selenium Hub service:
+       ```bash
+       kubectl delete service selenium-hub-service
+       ```
+
+These commands will remove the deployments and service from your Kubernetes cluster, cleaning up the resources used by the Selenium Grid setup. 
+
+> Please note not to use kubectl delete all commands if you are not fully sure as that can delete all deployments in a namespace
