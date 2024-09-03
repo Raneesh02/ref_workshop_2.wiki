@@ -224,9 +224,10 @@ These commands will help you diagnose issues or monitor the status of your Selen
 
 Reference for kubectl commands : https://kubernetes.io/docs/reference/kubectl/quick-reference/ 
 
-### Steps to Start Kubernetes Locally Using Docker Desktop
 
-...
+***
+## Do the local execution by pointing to http://localhost:4444
+***
 
 9. **Delete Deployments One by One:**
 
@@ -251,3 +252,5 @@ Reference for kubectl commands : https://kubernetes.io/docs/reference/kubectl/qu
 These commands will remove the deployments and service from your Kubernetes cluster, cleaning up the resources used by the Selenium Grid setup. 
 
 > Please note not to use kubectl delete all commands if you are not fully sure as that can delete all deployments in a namespace
+
+***
