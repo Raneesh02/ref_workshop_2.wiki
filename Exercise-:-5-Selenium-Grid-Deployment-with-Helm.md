@@ -73,7 +73,7 @@ image:
 helm uninstall selenium-grid
 ```
 
-Check whether all the pods and services are down using kubectl 
+### 6 Check whether all the pods and services are down using kubectl 
 
 ```
 kubectl get pods
