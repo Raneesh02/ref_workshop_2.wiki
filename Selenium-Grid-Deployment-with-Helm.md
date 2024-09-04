@@ -1,0 +1,58 @@
+# Selenium Grid Deployment with Helm
+
+This guide provides steps to deploy Selenium Grid on a Kubernetes cluster using Helm. The deployment includes the Selenium Hub, Selenium Node, and necessary services.
+
+## Prerequisites
+
+- Helm is installed on your system.
+- Kubernetes cluster is up and running.
+- Configuration files for Selenium Hub, Node, and Service are available.
+
+## Steps to Deploy Selenium Grid
+
+### 1. Copy the kubernetes config into templates and create chart.yaml and values .yaml
+
+Chart.yaml
+
+```
+apiVersion: v2
+name: selenium-grid
+description: A Helm chart for Kubernetes
+
+# A chart can be either an 'application' or a 'library' chart.
+#
+# Application charts are a collection of templates that can be packaged into versioned archives
+# to be deployed.
+#
+# Library charts provide useful utilities or functions for the chart developer. They're included as
+# a dependency of application charts to inject those utilities and functions into the rendering
+# pipeline. Library charts do not define any templates and therefore cannot be deployed.
+type: application
+
+# This is the chart version. This version number should be incremented each time you make changes
+# to the chart and its templates, including the app version.
+# Versions are expected to follow Semantic Versioning (https://semver.org/)
+version: 0.1.0
+
+```
+
+values.yaml
+
+```
+
+image:
+  hub: "selenium/hub:4.17.0-20240123"
+  chrome: "selenium/node-chrome:latest"
+  firefox: "selenium/node-firefox:latest"
+
+```
+
+
+### 2. Install the helm chart
+
+- Go the directory having templates , chart.yaml, values.yaml:
+  ```bash
+  helm install selenium-grid ./selenium-grid
+
+
+### 3. Rest of the steps are same as kubernetes process
