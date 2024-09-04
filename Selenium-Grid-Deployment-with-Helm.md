@@ -1,4 +1,3 @@
-# Selenium Grid Deployment with Helm
 
 This guide provides steps to deploy Selenium Grid on a Kubernetes cluster using Helm. The deployment includes the Selenium Hub, Selenium Node, and necessary services.
 
@@ -36,6 +35,9 @@ version: 0.1.0
 
 ```
 
+
+> Documentation for chart.yaml : https://helm.sh/docs/topics/charts/
+
 values.yaml
 
 ```
@@ -47,6 +49,7 @@ image:
 
 ```
 
+> Documentation for values.yaml : https://helm.sh/docs/chart_template_guide/values_files/
 
 ### 2. Install the helm chart
 
@@ -55,4 +58,26 @@ image:
   helm install selenium-grid ./selenium-grid
 
 
-### 3. Rest of the steps are same as kubernetes process
+### 3. Rest of the steps for execution  are same as kubernetes process
+
+
+### 4. Update with a Values File
+
+- To apply new values from a `values.yaml` file to an active Helm deployment:
+  ```bash
+  helm upgrade selenium-grid ./selenium-grid -f path/to/your/values.yaml
+
+### 5. Uninstall selenium grid with helm 
+
+```
+helm uninstall selenium-grid
+```
+
+Check whether all the pods and services are down using kubectl 
+
+```
+kubectl get pods
+kubectl get services
+```
+
+Output for above command should not contain any resource for selenium grid
