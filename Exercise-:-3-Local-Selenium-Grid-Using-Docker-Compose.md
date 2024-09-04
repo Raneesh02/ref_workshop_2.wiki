@@ -2,7 +2,7 @@ This document explains the Docker Compose configuration for setting up Selenium 
 
 
 
-## Docker Compose File
+## Step 1 : Create a Docker Compose File
 ```
 version: "3"
 services:
@@ -29,13 +29,13 @@ services:
 
 Syntax of a docker compose yml : https://docs.docker.com/reference/compose-file/services/ 
 
-### Run all the services using command line 
+## Step 2 : Run all the services using command line 
 Copy above code and create a new filer docker in the root and cd into it
 
 `docker compose -f docker-compose-v3.yml up -d`
 
 
-## Configuration Breakdown
+### Configuration Breakdown
 - version: "3" -> Specifies the version of the Docker Compose file format. Version 3 is compatible with Docker Compose 1.13.0 and later.
 
 - services -> Defines the services that make up your application. In this file, there are two services: chrome and selenium-hub.
@@ -63,7 +63,7 @@ selenium-hub
 
 ***
 
-## Scaling the Chrome Service
+## Step 3 : Scaling the Chrome Service
 To scale the number of Chrome nodes, you can use the docker-compose up command with the scale option. This allows you to specify the number of instances you want to run. For example, to run 3 instances of the Chrome node, you would use:
 
 
@@ -78,7 +78,7 @@ This command starts the number of specified Chrome nodes and connects them to th
 ***
 
 
-## Change Driver initialisation to user remotewebdriver and do execution
+## Step 4 : Change Driver initialisation to user remotewebdriver and do execution
 
 ```
 // threadLocalDriver.set(new ChromeDriver(chromeOptions));  //This is local execution without selenium grid
@@ -88,16 +88,10 @@ This command starts the number of specified Chrome nodes and connects them to th
 
 ```
 
-## Tear Down
+## Step 5 : Tear Down
 
 Make sure after all the testing you execute this command to tear down the containers
 
 ` docker compose -f docker-compose-v3.yml down`
 
 > Note : Double check in docker desktop . No containers should be running , otherwise they will continue to consume system resources
-
-
-
-
-***
-> 
