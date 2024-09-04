@@ -253,4 +253,3 @@ These commands will remove the deployments and service from your Kubernetes clus
 
 > Please note not to use kubectl delete all commands if you are not fully sure as that can delete all deployments in a namespace
 
-***
