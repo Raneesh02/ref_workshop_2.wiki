@@ -16,4 +16,11 @@
 
 :dizzy: :boom:
 
-## Congratulations now you have been able to use Github Actions, Kubernetes, Helm Charts, AWS EKS, Selenium-Grid to run your test cases on the cloud  
+## Congratulations now you have been able to use 
+Github Actions : To Start the trigger for test cases
+Selenium-Grid : To allow handling of multiple requests and session from tests to allow parallel runs
+Kubernetes : to handle different configs, containers , nodes to make sure selenium-grid is deployed with nodes running properly
+Helm Charts : to deploy applications in kubernetes cluster with ease 
+AWS EKS : To start kubernetes cluster on the cloud and deploy selenium-grid 
+AWS CloudShell : to get terminal access for aws resources
+
