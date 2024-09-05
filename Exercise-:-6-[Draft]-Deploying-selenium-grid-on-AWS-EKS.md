@@ -28,35 +28,38 @@ Before proceeding, ensure you have the following:
 
 1. **Create an EKS Cluster**:
    - Run the following command to create an EKS cluster. Replace `<cluster-name>` and `<region>` with your desired values:
-     ```bash
-     aws eks create-cluster \
-       --name <cluster-name> \
-       --region <region> \
-       --kubernetes-version 1.24 \
-       --role-arn <role-arn> \
-       --resources-vpc-config subnetIds=<subnet-ids>,securityGroupIds=<security-group-ids>
+     ```
+     eksctl create cluster \
+     --name selenium-grid-cluster \
+     --region ap-south-1 \
+     --nodegroup-name selenium-grid-nodes \
+     --node-type t3.medium \
+     --nodes 2 \
+     --nodes-min 1 \
+     --nodes-max 4 \
+     --managed
      ```
 
-2. **Create Node Group**:
-   - Create a node group associated with your cluster:
-     ```bash
-     aws eks create-nodegroup \
-       --cluster-name <cluster-name> \
-       --nodegroup-name <nodegroup-name> \
-       --subnets <subnet-ids> \
-       --instance-types t3.medium \
-       --scaling-config minSize=1,maxSize=3,desiredSize=2 \
-       --ami-type AL2_x86_64 \
-       --node-role <node-role-arn>
-     ```
+  **Explanation:**
 
-3. **Update kubeconfig**:
+   - eksctl create cluster: This command initiates the creation of a new EKS cluster with the configurations specified by the subsequent options.
+   - --name selenium-grid-cluster : Specifies the name of the EKS cluster to be created. In this case, the cluster will be named selenium-grid-cluster
+   - --region ap-south-1 : Defines the AWS region where the EKS cluster will be deployed. Here, the cluster will be created in the ap-south-1 region (Asia Pacific - Mumbai)
+   - --nodegroup-name selenium-grid-nodes : Specifies the name of the node group that will be created as part of the cluster. This node group will be named selenium-grid-nodes
+   - --node-type t3.medium : Indicates the EC2 instance type to be used for the nodes in the node group. In this case, t3.medium instances are used, which provide a balance of compute, memory, and networking resources
+   - --nodes 2 : Sets the desired number of nodes to be created in the node group. Here, the command requests 2 nodes.
+   - --nodes-min 1 : Specifies the minimum number of nodes that should be maintained in the node group. If the cluster scales down, it will ensure at least 1 node remains active.
+   - --nodes-max 4 : Specifies the maximum number of nodes that can be scaled up in the node group. This allows the cluster to scale out to a maximum of 4 nodes to handle increased workloads.
+   - --managed : Indicates that the node group will be a managed node group. In a managed node group, Amazon EKS will handle the provisioning and lifecycle management of the nodes, making it easier to keep the nodes updated and secure.
+
+
+## Step 3. Update kubeconfig:
    - Once the cluster is created, update your kubeconfig to interact with the cluster:
      ```bash
      aws eks update-kubeconfig --region <region> --name <cluster-name>
      ```
 
-## Step 3: Install Helm in AWS CloudShell
+## Step 4: Install Helm in AWS CloudShell
 
 1. **Install Helm**:
    - If Helm is not already installed in your CloudShell environment, install it with:
@@ -64,27 +67,28 @@ Before proceeding, ensure you have the following:
      curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
      ```
 
-2. **Add Helm Repository**:
-   - Add the official Selenium Helm chart repository:
+2. **Copy QA_infra repository**:
+   - Clone The repo
      ```bash
-     helm repo add selenium https://charts.selenium.dev
-     helm repo update
+     git clone https://github.com/Raneesh02/QA_Infra_Tests.git
      ```
 
-## Step 4: Deploy Selenium Grid using Helm
+## Step 5: Deploy Selenium Grid using Helm
 
-1. **Create Namespace**:
-   - It is recommended to create a namespace for your Selenium Grid deployment:
+1. **Deploy Selenium Grid**:
+   - cd into helm directory and Deploy Selenium Grid using Helm:
      ```bash
-     kubectl create namespace selenium-grid
+     cd helm/selenium-helm
+     helm install selenium-grid selenium-grid
      ```
 
-2. **Deploy Selenium Grid**:
-   - Deploy Selenium Grid using Helm:
-     ```bash
-     helm install selenium-grid selenium/selenium-grid --namespace selenium-grid
-     ```
+## Step 6: Get Selenium grid url by running
+```
+kubectl get svc 
+```
+
+## Step 7: Open Grid at local using amazon provided url and do local execution pointing to the url
 
 ## Conclusion
 
-By following these steps, you have successfully created an EKS cluster using AWS CloudShell and deployed Selenium Grid using Helm. You can now proceed to scale your grid or run tests against it as needed.
+By following these steps, you have successfully created an EKS cluster using AWS CloudShell and deployed Selenium Grid using Helm. Now you can finally do the execution from local pointing to AWS Deployed Selenium Grid
