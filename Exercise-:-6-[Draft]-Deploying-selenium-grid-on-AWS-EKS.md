@@ -89,6 +89,22 @@ kubectl get svc
 
 ## Step 7: Open Grid at local using amazon provided url and do local execution pointing to the url
 
+## Step 8 : Tear Down . This step is very important as resources can keep on running on AWS so we need to keep a close watch on usage
+
+   - Uninstall Selenium Chart
+     - ``helm uninstall selenium-grid``
+
+   - Delete AWS Node Group
+     - ``aws eks delete-nodegroup --cluster-name seleniumgrid-cluster --nodegroup-name selenium-grid-nodes ``
+       Above will take 5-10 minutes based on nodegroup size and pods . we can check on aws console for the progress as well
+
+   - Go to AWS Console to Delete : 
+     - EKS Kubernetes Cluster : This can only be deleted after deleting node-group 
+     - Go to VPCs and see if there any resources in the region which corresponds to selenium-grid and delete it
+     - Search for NatGateWay and check if there is an entry for selenium-grid, Go ahead and delete it
+
+> Ever after deleting everything Do a daily check for AWS cost explorer for atleast 3-4 days to make sure there is no resources running
+
 ## Conclusion
 
 By following these steps, you have successfully created an EKS cluster using AWS CloudShell and deployed Selenium Grid using Helm. Now you can finally do the execution from local pointing to AWS Deployed Selenium Grid
