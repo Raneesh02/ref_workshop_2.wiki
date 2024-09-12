@@ -43,7 +43,7 @@ Notice the name seleniarm and chromium , this is specific to mac
 
 * --shm-size 2g: Sets the size of the /dev/shm (shared memory) to 2g (2 gigabytes). Shared memory is used by browsers for certain types of operations like rendering pages. Increasing the shared memory size can help prevent browser crashes due to low shared memory.
 
-* seleniarm/standalone-chromium:latest: Specifies the Docker image to use. This image is an ARM-based version of Selenium Standalone with Chromium. The :latest tag indicates that the latest version of this image should be pulled from the Docker registry.
+* selenium/standalone-chrome:latest: Specifies the Docker image to use. This image is an ARM-based version of Selenium Standalone with Chromium. The :latest tag indicates that the latest version of this image should be pulled from the Docker registry.
 
 
 ***
