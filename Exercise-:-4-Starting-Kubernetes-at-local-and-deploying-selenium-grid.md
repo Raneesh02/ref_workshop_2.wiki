@@ -159,7 +159,7 @@ This step sets up a LoadBalancer service that exposes the Selenium Grid hub on p
          spec:
            containers:
            - name: selenium-node-chrome
-             image: seleniarm/node-chromium:latest
+             image: selenium/node-chrome:latest
              env:
              - name: TZ
                value: Asia/Kolkata
@@ -180,10 +180,12 @@ This step sets up a LoadBalancer service that exposes the Selenium Grid hub on p
              ports:
              - containerPort: 5555
      ```
+> Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
+
 
    - Deploy the node using:
      ```bash
-     kubectl apply -f selenium-node-chrome-deployment.yaml
+     kubectl apply -f selenium-node-chrome.yaml
      ```
 
    - Verify that the Selenium Node is running:
@@ -250,6 +252,16 @@ Reference for kubectl commands : https://kubernetes.io/docs/reference/kubectl/qu
        ```
 
 These commands will remove the deployments and service from your Kubernetes cluster, cleaning up the resources used by the Selenium Grid setup. 
+
+Make sure to run below commands again to check no pods/ services running.
+
+```bash
+kubectl get pods 
+``` 
+and 
+```bash 
+kubectl get svc 
+```
 
 > Please note not to use kubectl delete all commands if you are not fully sure as that can delete all deployments in a namespace
 
