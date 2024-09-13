@@ -9,7 +9,7 @@ This guide provides steps to deploy Selenium Grid on a Kubernetes cluster using 
 
 ## Steps to Deploy Selenium Grid
 
-### 1. Copy the kubernetes config into templates and create chart.yaml and values .yaml
+### 1. Create Chart Yaml
 
 Chart.yaml
 
@@ -51,7 +51,14 @@ image:
 
 > Documentation for values.yaml : https://helm.sh/docs/chart_template_guide/values_files/
 
-### 2. Install the helm chart
+### 3. Replace  images for deployment config files for chrome and selenium hun
+
+image: selenum/node-chrome:latest ==> image: {{ .Values.image.chrome }}
+
+These values will now come from values.yaml
+
+
+### 4. Install the helm chart
 
 - Go the directory having templates , chart.yaml, values.yaml:
   ```bash
