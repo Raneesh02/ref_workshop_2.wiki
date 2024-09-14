@@ -120,15 +120,15 @@ kubectl get svc
      - ``helm uninstall selenium-grid``
 
    - Delete AWS Node Group
-     - ``aws eks delete-nodegroup --cluster-name seleniumgrid-cluster --nodegroup-name selenium-grid-nodes ``
-       Above will take 5-10 minutes based on nodegroup size and pods . we can check on aws console for the progress as well
+     - ``eksctl delete cluster --name selenium-grid ``
+      
 
-   - Go to AWS Console to Delete : 
-     - EKS Kubernetes Cluster : This can only be deleted after deleting node-group 
-     - Go to VPCs and see if there any resources in the region which corresponds to selenium-grid and delete it
-     - Search for NatGateWay and check if there is an entry for selenium-grid, Go ahead and delete it
+   - Go to AWS Console to see if any resources are getting used : 
+     - Search VPCs and see if there any resources in the region which corresponds to selenium-grid and delete it
+     - Search EC2 and check if any instances are running
+     - Search NAT gateways and delete if there is any active gateway
 
-> Ever after deleting everything Do a daily check for AWS cost explorer for atleast 3-4 days to make sure there is no resources running
+> Ever after deleting everything Do a daily check for AWS cost explorer for atleast 3-4 days to make sure there is no resources running. This is needed as AWS bills gets generated next day
 
 ## Conclusion
 
