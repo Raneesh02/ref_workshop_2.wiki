@@ -72,9 +72,14 @@ Above command
 
 
 ## Step 3. Update kubeconfig:
+   - Check if kubectl is already configured. Below commands should list nodes of aws 
+     ```bash
+      kubectl get nodes 
+     ```
+
    - Once the cluster is created, update your kubeconfig to interact with the cluster:
      ```bash
-     aws eks update-kubeconfig --region <region> --name <cluster-name>
+      aws eks update-kubeconfig --region ap-south-1 --name selenium-grid
      ```
 
 ## Step 4: Install Helm in AWS CloudShell
@@ -104,6 +109,8 @@ Above command
 ```
 kubectl get svc 
 ```
+
+
 
 ## Step 7: Open Grid at local using amazon provided url and do local execution pointing to the url
 
