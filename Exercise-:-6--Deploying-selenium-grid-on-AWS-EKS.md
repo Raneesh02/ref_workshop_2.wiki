@@ -18,11 +18,24 @@ Before proceeding, ensure you have the following:
    - In the search bar, type **CloudShell** and select the service.
    - AWS CloudShell will open in a new browser window.
 
-2. **Install AWS CLI**:
+2. **Check AWS CLI Installed**:
    - AWS CloudShell comes with the AWS CLI pre-installed. You can check the version using:
      ```bash
      aws --version
      ```
+
+__aws cli is a tool to use aws commands in terminal , you can manage your resources through commands using this . Ref: [aws_cli](https://aws.amazon.com/cli/)__
+
+3. **Install eksctl**:
+   - AWS CloudShell comes with the AWS CLI pre-installed. You can check the version using:
+     ```bash
+     curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_Linux_amd64.tar.gz" | tar xz -C /tmp
+     sudo mv /tmp/eksctl /usr/local/bin
+     eksctl version
+     ```
+
+__eksctl is a cli tool to handle clusters of AWS EKS. Ref: [eksctl](https://eksctl.io/)__
+
 
 ## Step 2: Create an EKS Cluster
 
@@ -30,7 +43,7 @@ Before proceeding, ensure you have the following:
    - Run the following command to create an EKS cluster. Replace `<cluster-name>` and `<region>` with your desired values:
      ```
      eksctl create cluster \
-     --name selenium-grid-cluster \
+     --name selenium-grid \
      --region ap-south-1 \
      --nodegroup-name selenium-grid-nodes \
      --node-type t3.medium \
@@ -39,6 +52,11 @@ Before proceeding, ensure you have the following:
      --nodes-max 4 \
      --managed
      ```
+
+Above command
+
+> > if you get repeated AlreadyExistsException for same name change the name and try again
+
 
   **Explanation:**
 
@@ -108,3 +126,5 @@ kubectl get svc
 ## Conclusion
 
 By following these steps, you have successfully created an EKS cluster using AWS CloudShell and deployed Selenium Grid using Helm. Now you can finally do the execution from local pointing to AWS Deployed Selenium Grid
+
+***
