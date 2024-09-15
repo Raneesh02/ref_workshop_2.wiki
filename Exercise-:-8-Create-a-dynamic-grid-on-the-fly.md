@@ -246,7 +246,7 @@ done
 
 Notice for the pr raised the Github actions should first do all the required installations and then go on to install a new Selenium Grid Chart. Once selenium grid hub is ready. execution of tests should start
 
-:dizzy: :boom:
+![image](https://github.com/user-attachments/assets/e72a46d0-4fdd-44a6-81d1-484147f66bb8)
 
 ## Congratulations now you have been able to use 
 * Github Actions : To Start the trigger for test cases
