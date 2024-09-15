@@ -248,7 +248,7 @@ Notice for the pr raised the Github actions should first do all the required ins
 
 ![image](https://github.com/user-attachments/assets/e72a46d0-4fdd-44a6-81d1-484147f66bb8)
 
-## Congratulations now you have been able to use 
+## Congratulations!!! now you have been able to use 
 * Github Actions : To Start the trigger for test cases
 * Selenium-Grid : To allow handling of multiple requests and session from tests to allow parallel runs
 * Docker and Docker Compose : To understand containers and their working to deploy selenium grid as hub and node for local debugging
@@ -256,3 +256,4 @@ Notice for the pr raised the Github actions should first do all the required ins
 * Helm Charts : to deploy applications in kubernetes cluster with ease 
 * AWS EKS : To start kubernetes cluster on the cloud and deploy selenium-grid 
 * AWS CloudShell : to get terminal access for aws resources
+* Scripting in terminal to automate tasks like installing chrome or waiting for selenium hub
