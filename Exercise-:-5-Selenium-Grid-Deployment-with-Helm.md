@@ -51,7 +51,7 @@ image:
 
 > Documentation for values.yaml : https://helm.sh/docs/chart_template_guide/values_files/
 
-### 3. Replace  images for deployment config files for chrome and selenium hun
+### 3. Replace  image name for deployment config files for chrome and selenium hub and place them in helm folder -> selenium-grid
 
 image: selenum/node-chrome:latest ==> image: {{ .Values.image.chrome }}
 
