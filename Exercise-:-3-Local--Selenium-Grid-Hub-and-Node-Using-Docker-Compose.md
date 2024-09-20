@@ -27,14 +27,6 @@ services:
 
 > Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
 
-Syntax of a docker compose yml : https://docs.docker.com/reference/compose-file/services/ 
-
-## Step 2 : Run all the services using command line 
-Copy above code and create a new filer docker in the root and cd into it
-
-`docker compose -f docker-compose-v3.yml up -d`
-
-
 ### Configuration Breakdown
 - version: "3" -> Specifies the version of the Docker Compose file format. Version 3 is compatible with Docker Compose 1.13.0 and later.
 
@@ -59,6 +51,16 @@ selenium-hub
   - "4442:4442": Maps port 4442 on the host to port 4442 on the container for the event bus publish port.
   - "4443:4443": Maps port 4443 on the host to port 4443 on the container for the event bus subscribe port.
   - "4444:4444": Maps port 4444 on the host to port 4444 on the container for the Selenium Grid console and communication with nodes.
+
+
+
+Syntax of a docker compose yml : https://docs.docker.com/reference/compose-file/services/ 
+
+## Step 2 : Run all the services using command line 
+Copy above code and create a new filer docker in the root and cd into it
+
+`docker compose -f docker-compose-v3.yml up -d`
+
 
 
 ***
