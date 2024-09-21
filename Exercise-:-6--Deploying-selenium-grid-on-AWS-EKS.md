@@ -53,9 +53,9 @@ __eksctl is a cli tool to handle clusters of AWS EKS. Ref: [eksctl](https://eksc
      --managed
      ```
 
-Above command
+Above command will create a cluster with 2 worker nodes
 
-> > if you get repeated AlreadyExistsException for same name change the name and try again
+> if you get repeated AlreadyExistsException for same name change the name and try again
 
 
   **Explanation:**
