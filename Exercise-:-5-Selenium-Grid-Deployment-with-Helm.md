@@ -88,3 +88,10 @@ kubectl get services
 ```
 
 Output for above command should not contain any resource for selenium grid
+
+### Optional Package your chart
+
+```
+helm package my-chart
+```
+above command will create a compressed tgz file which you can use to share with others
