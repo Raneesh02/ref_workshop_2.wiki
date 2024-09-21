@@ -119,7 +119,7 @@ kubectl get svc
    - Uninstall Selenium Chart
      - ``helm uninstall selenium-grid``
 
-   - Delete AWS Node Group
+   - Delete cluster along with worker nodes
      - ``eksctl delete cluster --name selenium-grid ``
       
 
