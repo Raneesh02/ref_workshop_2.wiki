@@ -1,15 +1,8 @@
 # Pre-requisite Setup for QA Infrastructure Workshop
 
-## Step 1: Clone the Repository
+## Step 1: Follow the steps for local execution
 
-1. Ensure you have Git installed by running the following command:
-`git --version`
-
-You should see the Git version in the output.
-
-2. Clone the workshop repository using the following command:
-git clone <repository_url>
-Replace `<repository_url>` with the actual URL of the repository. This will create a local copy of the repository on your machine.
+https://github.com/Raneesh02/selgrid_kube_aws_oct
 
 ---
 
