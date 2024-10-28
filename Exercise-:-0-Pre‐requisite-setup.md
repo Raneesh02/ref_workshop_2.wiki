@@ -1,18 +1,23 @@
 # Pre-requisite Setup for QA Infrastructure Workshop
 
-## Step 1: Follow the steps for local execution
+## Step 1: Create a github account (Proceed to step 2 if you already have it)
+
+https://github.com/signup 
+
+
+## Step 2: Follow the steps for local execution using readme
 
 https://github.com/Raneesh02/selgrid_kube_aws_oct
 
 ---
 
-## Step 2: Install Docker
+## Step 3: Install Docker
 
 1. Docker needs to be installed and working 
 
 Install docker https://www.docker.com/products/docker-desktop/ 
 
-For virtualisation issues : https://support.hp.com/in-en/document/ish_5637142-5637191-16 
+if facing, virtualisation issues refer : https://support.hp.com/in-en/document/ish_5637142-5637191-16 
 
 
 2. After installation, verify Docker is installed correctly by running:
@@ -21,7 +26,7 @@ For virtualisation issues : https://support.hp.com/in-en/document/ish_5637142-56
 You should see the Docker version in the output.
 
 ---
-## Step 3: Enable Kubernetes for docker desktop
+## Step 4: Enable Kubernetes for docker desktop
 
 1. **Open Docker Desktop:**
    - Launch Docker Desktop from your applications.
@@ -56,13 +61,19 @@ You should see the Docker version in the output.
      ```
 
 ---
+_Caution: Below Step will cost you real money. Not that much. if you stop an instance within an hour , it will cost less than a dollar_
 
-## Step 4: Working AWS Account with Access Keys
+## Step 5: Working AWS Account with Access Keys
 
 1. Ensure you have an active AWS account. If you don’t have one, sign up at:  
 [https://aws.amazon.com](https://aws.amazon.com)
 
-2. Generate AWS access keys by following the instructions:  
+
+2. See that you can at-least run a EC2 instance machine https://appinventiv.com/blog/steps-to-launch-aws-ec2-instance/ 
+
+_Please note to stop the instance to save money_
+
+3. Generate AWS access keys by following the instructions:  
 [https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html)
 
 
