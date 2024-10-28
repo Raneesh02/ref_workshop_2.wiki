@@ -62,7 +62,7 @@ You should see the Docker version in the output.
      ```
 
 ---
-_Caution: Below Step will cost you real money. Not that much. if you stop an instance within an hour , it will cost less than a dollar_
+_Caution: Below Step will cost you real money. Not that much though. if you stop an instance within an hour , it will cost less than a dollar_
 
 ## Step 5: Working AWS Account with Access Keys
 
