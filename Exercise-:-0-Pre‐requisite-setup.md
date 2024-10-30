@@ -1,13 +1,11 @@
 # Pre-requisite Setup for QA Infrastructure Workshop
 
-## Step 1: Create a github account (Proceed to step 2 if you already have it)
+## Step 1: Create a github account and Follow the steps for local execution using readme
 
+Signup for a GitHub account
 https://github.com/signup 
 
----
-
-## Step 2: Follow the steps for local execution using readme
-
+Follow the readme present at : 
 https://github.com/Raneesh02/selgrid_kube_aws_oct
 
 ---
