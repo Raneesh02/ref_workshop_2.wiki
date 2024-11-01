@@ -4,13 +4,10 @@
 - Local execution was success
 - Github Action is enabled
 
-## Step 1 : Create a new git branch and Change Driver initialisation to user remotewebdriver 
+## Step 1 : Create a new git branch for configuration.properties change 
 
-```
-            threadLocalDriver.set(new RemoteWebDriver(new URL("http://<amazon_url>:4444"),chromeOptions)); //replace the amazon_url with your grid url
-```
 
 ## Step 2 : Push the changes and create a new PR
 
- Notice for the pr raised the Github actions should run with taking the new grid url and able to do our execution and provide us the results.
+ Notice for the pr raised the Github actions should run by taking the new grid URL and be able to do our execution and provide us the results.
 
