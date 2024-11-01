@@ -80,7 +80,7 @@ if you receive below message that means your cluster is ready
       kubectl get nodes 
      ```
 
-   - Once the cluster is created, update your kubeconfig to interact with the cluster:
+   - if above command did not work then update your kubeconfig to interact with the cluster and then try to list nodes:
      ```bash
       aws eks update-kubeconfig --region ap-south-1 --name selenium-grid
      ```
@@ -102,8 +102,9 @@ if you receive below message that means your cluster is ready
 ## Step 5: Deploy Selenium Grid using Helm
 
 1. **Deploy Selenium Grid**:
-   - cd into helm directory and Deploy Selenium Grid using Helm:
+   - cd into cloned repo and then helm directory.  Deploy Selenium Grid using Helm:
      ```bash
+     cd <repo-name>
      cd helm/selenium-helm
      helm install selenium-grid selenium-grid
      ```
@@ -112,8 +113,9 @@ if you receive below message that means your cluster is ready
 ```
 kubectl get svc 
 ```
+Get the URL and then do a curl to get status 
 
-
+`curl http://aecd0b193f5c845e5984de7b60d2c8af-683441888.ap-south-1.elb.amazonaws.com:4444/wd/hub/status`
 
 ## Step 7: Open Grid at local using amazon provided url and do local execution pointing to the url
 
