@@ -55,6 +55,8 @@ __eksctl is a cli tool to handle clusters of AWS EKS. Ref: [eksctl](https://eksc
      ```
 
 Above command will create a cluster with 2 worker nodes. This command will take 5-10 minutes to run
+if you receive below message that means your cluster is ready
+`2024-11-01 16:41:08 [✔]  EKS cluster "selenium-grid" in "ap-south-1" region is ready`
 
 > if you get repeated AlreadyExistsException for same name change the name and try again
 
