@@ -117,7 +117,15 @@ Get the URL and then do a curl to get status
 
 `curl http://aecd0b193f5c845e5984de7b60d2c8af-683441888.ap-south-1.elb.amazonaws.com:4444/wd/hub/status`
 
-## Step 7: Open Grid at local using amazon provided url and do local execution pointing to the url
+## Step 7: Open Grid at local using amazon provided url and do local execution pointing to the URL
+
+Go to `src/main/resources/configuration.properties` and enter the noted URL from svc command
+
+configuration.properties
+```
+url=https://practicesoftwaretesting.com/
+selenium.gridurl=aecd0b193f5c845e5984de7b60d2c8af-683441888.ap-south-1.elb.amazonaws.com
+```
 
 ## Step 8 : Tear Down . This step is very important as resources can keep on running on AWS so we need to keep a close watch on usage
 
