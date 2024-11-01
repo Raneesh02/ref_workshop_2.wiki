@@ -6,10 +6,11 @@ This guide provides step-by-step instructions to create a Kubernetes cluster in 
 
 Before proceeding, ensure you have the following:
 
-- An AWS account with necessary permissions to create EKS clusters.
-- AWS CloudShell access.
-- Helm installed and configured in AWS CloudShell.
-- AWS CLI configured with appropriate IAM credentials.
+- An AWS account with the necessary permissions to create EKS clusters (the root user has all the rights).
+- Just after login select the region in the top right corner so that speed will be high and usage price will be low 
+
+<img width="1723" alt="Screenshot 2024-11-01 at 10 03 57 PM" src="https://github.com/user-attachments/assets/0a471315-7c08-4ad0-b2d3-a158c25c4867">
+
 
 ## Step 1: Set Up AWS CloudShell
 
@@ -53,7 +54,7 @@ __eksctl is a cli tool to handle clusters of AWS EKS. Ref: [eksctl](https://eksc
      --managed
      ```
 
-Above command will create a cluster with 2 worker nodes
+Above command will create a cluster with 2 worker nodes. This command will take 5-10 minutes to run
 
 > if you get repeated AlreadyExistsException for same name change the name and try again
 
@@ -93,7 +94,7 @@ Above command will create a cluster with 2 worker nodes
 2. **Copy QA_infra repository**:
    - Clone The repo
      ```bash
-     git clone https://github.com/Raneesh02/QA_Infra_Tests.git
+     git clone https://github.com/Raneesh02/selgrid_kube_aws_oct
      ```
 
 ## Step 5: Deploy Selenium Grid using Helm
