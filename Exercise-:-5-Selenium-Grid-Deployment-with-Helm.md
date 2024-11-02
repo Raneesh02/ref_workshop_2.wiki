@@ -11,6 +11,8 @@ This guide provides steps to deploy Selenium Grid on a Kubernetes cluster using 
 
 ### 1. Create Chart Yaml
 
+Create a folders 'helm/selenium-grid' in root of the project
+
 Chart.yaml
 
 ```
@@ -38,6 +40,8 @@ version: 0.1.0
 
 > Documentation for chart.yaml : https://helm.sh/docs/topics/charts/
 
+in the same directory 'helm/selenium-grid' create another files
+
 values.yaml
 
 ```
@@ -49,9 +53,16 @@ image:
 
 ```
 
+for Arm Based OS like Mac values will be 
+```
+image:
+  hub: "seleniarm/hub:4.7.2-20221219"
+  chrome: "seleniarm/node-chromium:latest"
+```
+
 > Documentation for values.yaml : https://helm.sh/docs/chart_template_guide/values_files/
 
-### 3. Replace  image name for deployment config files for chrome and selenium hub and place them in helm folder -> selenium-grid
+### 3. Replace  image name for deployment config files for chrome and selenium hub and place them in helm folder -> selenium-grid -> templates
 
 image: selenum/node-chrome:latest ==> image: {{ .Values.image.chrome }}
 
