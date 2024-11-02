@@ -5,7 +5,6 @@ Login to github and fork this repository : https://github.com/Raneesh02/selgrid_
 
 ![image](https://github.com/user-attachments/assets/396a9638-5dc3-448a-96c3-bfd26ffca862)
 
-
 ***
 
 
@@ -53,8 +52,6 @@ jobs:
 ```
 
  
-
-
 What is a yaml ? https://spacelift.io/blog/yaml 
 
 official documentation : https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
