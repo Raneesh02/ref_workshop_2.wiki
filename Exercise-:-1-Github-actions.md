@@ -96,7 +96,7 @@ uncomment this line
 
  do the changes in branch and raise a pull request to see workflow trigger
 
-## 3. Adding reporting to execution
+## 4. Adding reporting to execution
 
 Search for test reporters while editing workflow : 
 Add this at the end of the document
