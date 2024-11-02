@@ -48,14 +48,28 @@ Notice the name seleniarm and chromium , this is specific to mac
 
 ***
 
-## Step 2 : Change Driver initialisation to user remotewebdriver and do execution
+## Step 2 : open HTTP://localhost:4444 in any browser
+
+you will see selenium grid up and running with one session of chrome running
+
+<img width="1692" alt="Screenshot 2024-11-02 at 10 13 25 PM" src="https://github.com/user-attachments/assets/39589fb7-fe73-4753-8377-56bb4de27559">
+
+
+## Step 3: Change Driver initialization to user remote web driver and do execution
+Go to src/main/resources/configuration.properties and write localhost for gridurl value
 
 ```
-// threadLocalDriver.set(new ChromeDriver(chromeOptions));  //This is local execution without selenium grid
-
-            threadLocalDriver.set(new RemoteWebDriver(new URL("http://localhost:4444"),chromeOptions)); //using localhost to connect to selenium grid
-//there is a need to catch the exception for URL
+selenium.gridurl=localhost
 
 ```
 
+Go to src/main/java/Base/DriverManager.java and comment headless execution line (we want to see execution now)
+
+```
+        chromeOptions.addArguments("--headless");
+```
+
+Do the execution via command `mvn test` and view the execution on [http://localhost:4444/ui/#/sessions](http://localhost:4444/ui/#/sessions) 
+
+## Step 4: Go to docker desktop and stop the running container
 
