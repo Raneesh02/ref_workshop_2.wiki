@@ -1,7 +1,7 @@
 # Creating a Github Action for Maven with Java Selenium
 
 ## 1.  Fork the repository
-Login to github and fork this repository : https://github.com/Raneesh02/Selenium4_POM_Basic 
+Login to github and fork this repository : https://github.com/Raneesh02/selgrid_kube_aws_oct
 
 ![image](https://github.com/user-attachments/assets/396a9638-5dc3-448a-96c3-bfd26ffca862)
 
@@ -11,6 +11,8 @@ Login to github and fork this repository : https://github.com/Raneesh02/Selenium
 
 
 ## 2.  Go to Actions and create a new workflow for Java Ci with Maven
+Search maven in workflow search and select Java with Maven 
+
 <img width="1727" alt="Screenshot 2024-08-28 at 9 44 48 PM" src="https://github.com/user-attachments/assets/3e0b24d8-5ff6-4481-be96-a43f828676c5">
 
 Changes in yaml file
