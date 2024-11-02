@@ -8,18 +8,44 @@ Login to github and fork this repository : https://github.com/Raneesh02/selgrid_
 ***
 
 
-
 ## 2.  Go to Actions and create a new workflow for Java Ci with Maven
 Search maven in workflow search and select Java with Maven 
 
 <img width="1727" alt="Screenshot 2024-08-28 at 9 44 48 PM" src="https://github.com/user-attachments/assets/3e0b24d8-5ff6-4481-be96-a43f828676c5">
 
-Changes in yaml file
-1. Include on for just on pull request
-2. Java version usage 22
-3. Remove dependabot
-4. Include installing chrome on ubuntu for our execution
-5. Finally add a maven command 
+1. create a workflow yml and commit to main branch. 
+2. Now create a new branch and do the following
+
+## Changes to be Made in the Default Workflow
+
+### Trigger Conditions:
+- **Run on Pull Request Only:** We want to run test cases only when a pull request is raised. This helps us detect any potential issues before merging to the main branch.  
+  - Note: Different projects may have different strategies. In some, changes are first merged into the main branch, and if issues arise, they are handled by reverting the commit. Adjust the trigger strategy based on your project requirements.
+
+### Java Version Update:
+- **Use Java 22:** For our reference project, we will use Java 22. Modify the Java version as needed for your specific project requirements.
+
+### Update Maven Command:
+- **Run Tests Only:** To focus on testing, we will use `mvn test` instead of packaging the project. This allows us to run tests without creating a build artifact.
+  - For more details on the Maven lifecycle, refer to the [Maven documentation](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html).
+
+### Install Chrome on Ubuntu:
+- **Chrome Browser Installation:** Chrome is required for our test executions. Use the following script to install Chrome on Ubuntu:
+
+    ```bash
+    #!/bin/bash
+    set -ex
+    wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    sudo apt install ./google-chrome-stable_current_amd64.deb
+    ```
+
+    **Explanation:**
+    - `set -ex`: This command makes the script exit on any error and prints each command as it executes.
+    - `wget`: Downloads the Google Chrome `.deb` package from Google's official website.
+    - `sudo apt install`: Installs the downloaded Chrome package using elevated privileges.
+
+- **Script Location:** Save this script in the repository under `/scripts/InstallChrome.sh` (the folder name "scripts" is a convention for organizing scripts, but it can be named differently). Ensure this path is accessible by the GitHub Actions workflow to execute the Chrome installation.
+
 
 our yaml will look like this :
 
@@ -56,7 +82,19 @@ What is a yaml ? https://spacelift.io/blog/yaml
 
 official documentation : https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
 
+
+
 ***
+
+## 3. Local change to run execution in headless mode
+
+Go to : src/main/java/Base/DriverManager.java
+
+uncomment this line
+
+` chromeOptions.addArguments("--headless");`
+
+ do the changes in branch and raise a pull request to see workflow trigger
 
 ## 3. Adding reporting to execution
 
