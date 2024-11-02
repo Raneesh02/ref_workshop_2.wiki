@@ -2,7 +2,7 @@ This document explains the Docker Compose configuration for setting up Selenium 
 
 
 
-## Step 1 : Create a Docker Compose File
+## Step 1 : Create a Docker Compose File with name : docker-compose-v3.yml
 ```
 version: "3"
 services:
