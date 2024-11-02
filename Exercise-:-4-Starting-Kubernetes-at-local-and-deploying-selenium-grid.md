@@ -62,6 +62,8 @@
              - name: SE_EVENT_BUS_SUBSCRIBE_PORT
                value: "4443"
      ```
+_Note: For mac use image : seleniarm/hub:4.7.2-20221219_
+
   **Explanation:**
    - **apiVersion: apps/v1**: Specifies the API version used to create the deployment.
    - **kind: Deployment**: Indicates that this YAML file is creating a Kubernetes Deployment resource.
@@ -180,7 +182,7 @@ This step sets up a LoadBalancer service that exposes the Selenium Grid hub on p
              ports:
              - containerPort: 5555
      ```
-> Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
+> Note : For Mac, change chrome Image to `selenium-node-chrome-deployment`
 
 
    - Deploy the node using:
