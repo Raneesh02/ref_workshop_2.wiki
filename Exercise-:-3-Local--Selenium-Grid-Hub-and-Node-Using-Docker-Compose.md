@@ -90,7 +90,11 @@ selenium.gridurl=localhost
 
 ```
 
-## Step 5 : Tear Down
+## Step 5: Do the execution
+
+Do the execution via command `mvn test` 
+
+## Step 6: Tear Down
 
 Make sure after all the testing you execute this command to tear down the containers
 
