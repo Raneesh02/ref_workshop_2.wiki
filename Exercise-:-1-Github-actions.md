@@ -78,23 +78,23 @@ jobs:
 ```
 
  
-What is a yaml ? https://spacelift.io/blog/yaml 
+What is a yaml? https://spacelift.io/blog/yaml 
 
-official documentation : https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+official documentation: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
 
 
 
 ***
 
-## 3. Local change to run execution in headless mode
+## 3. Change to run execution in headless mode
 
-Go to : src/main/java/Base/DriverManager.java
+Go to: src/main/java/Base/DriverManager.java
 
 uncomment this line
 
 ` chromeOptions.addArguments("--headless");`
 
- do the changes in branch and raise a pull request to see workflow trigger
+ do the changes in the branch and raise a pull request to see the workflow trigger
 
 ## 4. Adding reporting to execution
 
