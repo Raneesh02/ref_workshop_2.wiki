@@ -25,7 +25,7 @@ services:
       - "4444:4444"
 ```
 
-> Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
+> Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest` and hub image to `seleniarm/hub`
 
 ### Configuration Breakdown
 - version: "3" -> Specifies the version of the Docker Compose file format. Version 3 is compatible with Docker Compose 1.13.0 and later.
@@ -80,13 +80,13 @@ This command starts the number of specified Chrome nodes and connects them to th
 ***
 
 
-## Step 4 : Change Driver initialisation to user remotewebdriver and do execution
+
+## Step 4: Change Driver initialization to use remote web driver and do execution
+
+Go to src/main/resources/configuration.properties and write localhost for gridurl value
 
 ```
-// threadLocalDriver.set(new ChromeDriver(chromeOptions));  //This is local execution without selenium grid
-
-            threadLocalDriver.set(new RemoteWebDriver(new URL("http://localhost:4444"),chromeOptions)); //using localhost to connect to selenium grid
-//there is a need to catch the exception for URL
+selenium.gridurl=localhost
 
 ```
 
