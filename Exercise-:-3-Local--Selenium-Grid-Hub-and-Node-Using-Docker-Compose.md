@@ -81,7 +81,7 @@ This command starts the number of specified Chrome nodes and connects them to th
 
 
 
-## Step 4: Change Driver initialization to use remote web driver and do execution
+## Step 4: Change girl URL value to localhost
 
 Go to src/main/resources/configuration.properties and write localhost for gridurl value
 
