@@ -182,7 +182,7 @@ This step sets up a LoadBalancer service that exposes the Selenium Grid hub on p
              ports:
              - containerPort: 5555
      ```
-> Note : For Mac, change chrome Image to `selenium-node-chrome-deployment`
+> Note : For Mac, change chrome Image to `seleniarm/node-chromium:latest`
 
 
    - Deploy the node using:
