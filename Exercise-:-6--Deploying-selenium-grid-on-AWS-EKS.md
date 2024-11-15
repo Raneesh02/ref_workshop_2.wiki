@@ -109,7 +109,11 @@ if you receive below message that means your cluster is ready
      helm install selenium-grid selenium-grid
      ```
 
+
 ## Step 6: Get Selenium grid url by running
+
+
+
 ```
 kubectl get svc 
 ```
@@ -128,6 +132,7 @@ selenium.gridurl=aecd0b193f5c845e5984de7b60d2c8af-683441888.ap-south-1.elb.amazo
 ```
 
 ## Step 8 : Tear Down . This step is very important as resources can keep on running on AWS so we need to keep a close watch on usage
+_Only do this if you will not proceed with further exercises. if you are proceeding then do it at the end_
 
    - Uninstall Selenium Chart
      - ``helm uninstall selenium-grid``
