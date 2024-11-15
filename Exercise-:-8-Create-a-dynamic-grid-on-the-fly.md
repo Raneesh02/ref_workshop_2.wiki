@@ -248,6 +248,9 @@ Notice for the pr raised the Github actions should first do all the required ins
 
 ![image](https://github.com/user-attachments/assets/e72a46d0-4fdd-44a6-81d1-484147f66bb8)
 
+_# Note : Please make sure to delete eks cluster and check cost explorer, Details to delete eks cluster is present in exercise : 6 _
+
+
 ## Congratulations!!! now you have been able to use 
 * Github Actions : To Start the trigger for test cases
 * Selenium-Grid : To allow handling of multiple requests and session from tests to allow parallel runs
