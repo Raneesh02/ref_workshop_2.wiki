@@ -255,7 +255,7 @@ Reference for kubectl commands : https://kubernetes.io/docs/reference/kubectl/qu
 
 These commands will remove the deployments and service from your Kubernetes cluster, cleaning up the resources used by the Selenium Grid setup. 
 
-Make sure to run below commands again to check no pods/ services running.
+Make sure to run below commands again to check pods/ services that we just deployed are not running.
 
 ```bash
 kubectl get pods 
