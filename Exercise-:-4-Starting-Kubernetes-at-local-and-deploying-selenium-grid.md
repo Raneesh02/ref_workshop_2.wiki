@@ -187,7 +187,7 @@ This step sets up a LoadBalancer service that exposes the Selenium Grid hub on p
 
    - Deploy the node using:
      ```bash
-     kubectl apply -f selenium-node-chrome.yaml
+     kubectl apply -f selenium-node-chrome-deployment.yaml
      ```
 
    - Verify that the Selenium Node is running:
