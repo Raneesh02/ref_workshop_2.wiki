@@ -55,7 +55,8 @@ you will see selenium grid up and running with one session of chrome running
 <img width="1692" alt="Screenshot 2024-11-02 at 10 13 25 PM" src="https://github.com/user-attachments/assets/39589fb7-fe73-4753-8377-56bb4de27559">
 
 
-## Step 3: Change Driver initialization to user remote web driver and do execution
+## Step 3: Change grid URL value to change to use remote web driver
+
 Go to src/main/resources/configuration.properties and write localhost for gridurl value
 
 ```
