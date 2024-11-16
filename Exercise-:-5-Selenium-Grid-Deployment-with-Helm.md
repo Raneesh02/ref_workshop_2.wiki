@@ -49,7 +49,6 @@ values.yaml
 image:
   hub: "selenium/hub:4.17.0-20240123"
   chrome: "selenium/node-chrome:latest"
-  firefox: "selenium/node-firefox:latest"
 
 ```
 
