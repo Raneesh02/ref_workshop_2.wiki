@@ -96,7 +96,7 @@ if you receive below message that means your cluster is ready
 2. **Copy QA_infra repository**:
    - Clone The repo
      ```bash
-     git clone https://github.com/Raneesh02/selgrid_kube_aws_oct
+     git clone https://github.com/raneeshalt/selgrid_kube_aws_oct.git
      ```
 
 ## Step 5: Deploy Selenium Grid using Helm
